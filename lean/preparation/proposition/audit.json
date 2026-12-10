@@ -1,0 +1,133 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "One row still contains four cells and three horizontal bonds. The height zero series coefficient is audited separately.",
+      "clause": "array-count",
+      "conclusion": "The eligible arrays are counted as individual normalized assignments in the finite set of all such functions.",
+      "definitions": "A function Fin n × Fin 4 → Fin 6 assigns one of the six labels to each cell. Filtering and cardinality implement the literal count.",
+      "dependencies": "Mathlib supplies finite function types and Finset cardinality. The filter uses HardinA233252.legal.",
+      "hypotheses": "Each array is tested against the same top-left, bond and row-major legality conditions before counting.",
+      "nonvacuity": "Repeating the row of labels 0, 1, 0, 1 gives an eligible array for every positive height.",
+      "quantifiers": "For each positive integer height, the indexed family contains all arrays of exactly that height and four columns.",
+      "scope_and_credit": "OEIS A233252 NAME and OFFSET specify the four-column counting family and positive starting index for the sequence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At height one the same entry is checked. At height zero the row witness cannot exist.",
+      "clause": "top-left",
+      "conclusion": "The existential conjunct is equivalent at positive height to prescribing zero in the upper-left cell.",
+      "definitions": "Fin n and Fin 4 are zero-based. A row index with value zero is uniquely the first row whenever present.",
+      "dependencies": "The normalization uses bounded indices and equality in the finite label type.",
+      "hypotheses": "Positive height ensures that the first row exists. The column index zero always exists because the width is four.",
+      "nonvacuity": "The row 0, 1, 0, 1 at height one satisfies the top-left condition and all three horizontal checks.",
+      "quantifiers": "For each candidate array, there must exist a bounded row index with value zero whose column zero entry is zero.",
+      "scope_and_credit": "The upper-left normalization is stated explicitly in the NAME of Hardin’s OEIS A233252 entry.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The last horizontal pair uses columns two and three. All three pairs still occur when the height is one.",
+      "clause": "horizontal-bonds",
+      "conclusion": "The labels are unequal and their natural number values have sum different from five, implementing exclusion of the complement.",
+      "definitions": "For j in Fin 3, j.castSucc and j.succ are the two consecutive column indices j and j plus one.",
+      "dependencies": "The Lean conjunct uses the Fin 3 embeddings and the natural values of elements of Fin 6.",
+      "hypotheses": "The two cells belong to the same row and lie inside the width four array.",
+      "nonvacuity": "A row of labels 0, 1, 0, 1 satisfies both checks on each of its three horizontal bonds.",
+      "quantifiers": "Every row and each of its three horizontally adjacent pairs obey the same two exclusions.",
+      "scope_and_credit": "A233252 NAME specifies horizontal adjacency and forbids a label next to itself or its complement.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "There is no such bond at height one or from the last row to a successor. The width bounds give three bonds per consecutive row pair.",
+      "clause": "antidiagonal-bonds",
+      "conclusion": "Every such bond has unequal labels and a label sum different from five.",
+      "definitions": "The first endpoint is at row i and column j plus one. The second is one row lower and one column to the left.",
+      "dependencies": "The Lean row successor carries its bound explicitly. The same label exclusions apply as for horizontal bonds.",
+      "hypotheses": "The witness i.val + 1 < n ensures that the lower endpoint is in bounds. The Fin 3 column index bounds both columns.",
+      "nonvacuity": "Two identical rows of labels 0, 1, 0, 1 give different adjacent antidiagonal labels with sum one.",
+      "quantifiers": "Each row with a successor and each of the three eligible column indices supplies one antidiagonal bond.",
+      "scope_and_credit": "A233252 NAME supplies the antidiagonal restriction and the fixed archive statement echo gives the two indexed endpoints.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first cell has no prior cells. Equal column indices in different rows are handled by the smaller-row disjunct.",
+      "clause": "earlier-one",
+      "conclusion": "Every use of label two, three or four follows a prior use of label one in the prescribed order.",
+      "definitions": "The helper earlier permits any column in a smaller row, or a strictly smaller column within the same row.",
+      "dependencies": "The conjunct depends on HardinA233252.earlier, defined at Target.lean lines 6 through 8.",
+      "hypotheses": "The implication fires only when the tested cell carries one of the three indicated labels.",
+      "nonvacuity": "The row 0, 1, 2, 1 gives a permitted occurrence of two that has an earlier one.",
+      "quantifiers": "For every cell labelled two, three or four, there exists a cell carrying one strictly earlier in row-major order.",
+      "scope_and_credit": "A233252 NAME specifies one before two, three and four in row-major order, and the archive confirms that a label can be absent.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When three is absent this implication is vacuous. The other normalization checks continue to apply.",
+      "clause": "earlier-two",
+      "conclusion": "A cell labelled three must have both earlier witnesses, with the earlier two itself subject to the earlier-one rule.",
+      "definitions": "The witness uses the same row-major predicate as the separate condition requiring one before three.",
+      "dependencies": "The same HardinA233252.earlier predicate supplies the strict ordering, with the required label instantiated to two.",
+      "hypotheses": "The tested cell must carry label three for the implication to impose an earlier two.",
+      "nonvacuity": "The two-row example with first row 0, 1, 2, 1 and second row 0, 1, 3, 0 in the source exhibits an allowed three.",
+      "quantifiers": "For every occurrence of label three there exists a strictly earlier occurrence carrying label two.",
+      "scope_and_credit": "OEIS A233252 NAME gives two before three and its EXAMPLE exhibits this order in a valid two-row array.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero-row case gives the series convention. The first positive term occurs at height one.",
+      "clause": "height-zero",
+      "conclusion": "At height zero no such row exists, so the legal filter is empty and the constant coefficient is zero.",
+      "definitions": "The formal series takes its constant coefficient from HardinA233252.count 0, the cardinality of the legal arrays at height zero.",
+      "dependencies": "The count uses the existential conjunct at line 12 and the generating function includes the coefficient at index zero.",
+      "hypotheses": "Legality always includes the existence of a row of index zero for its upper-left cell.",
+      "nonvacuity": "The published height-one value is ten, so this vanishing coefficient only describes the boundary convention.",
+      "quantifiers": "The convention fixes exactly the coefficient at height zero. The sequence formulas keep their stated positive-height ranges.",
+      "scope_and_credit": "OEIS OFFSET starts A233252 at one. The frozen manuscript and fixed archive state the zero constant-term convention explicitly.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first asserted recurrence is at height three. The values at heights one and two are the initial terms.",
+      "clause": "recurrence",
+      "conclusion": "The count at the current height equals 160 times the count one step earlier minus 2304 times the count two steps earlier.",
+      "definitions": "Each a term is the same four-column literal array count, with arithmetic in the integers after coercion.",
+      "dependencies": "This conjunct uses only the bounded array count and integer arithmetic. Subtraction is signed integer subtraction.",
+      "hypotheses": "Height at least three ensures the two previous heights are positive and within the source sequence.",
+      "nonvacuity": "OEIS data start with 10, 1184 and 166400, and the recurrence at height three gives 166400 from the first two values.",
+      "quantifiers": "The Lean index n runs through the natural numbers with n at least one. Setting the source index to n plus two covers all heights at least three.",
+      "scope_and_credit": "OEIS A233252 FORMULA records the recurrence as empirical. Triage item 1 of the fixed archive states its starting height explicitly.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both sides have constant coefficient zero. There is no analytic convergence condition on the formal indeterminate.",
+      "clause": "generating-function",
+      "conclusion": "Multiplying Barker’s stated fraction by the two denominator factors gives the frozen equality with numerator 2 times X times (5 minus 208 times X).",
+      "definitions": "PowerSeries.mk uses the integer cast of each literal count as its coefficient. Height zero has coefficient zero.",
+      "dependencies": "The equivalence uses the formal inverses of the two unit factors in the integer power-series ring and the fixed height-zero convention.",
+      "hypotheses": "The factors 1 minus 16 times X and 1 minus 144 times X both have constant coefficient one and are invertible as formal series.",
+      "nonvacuity": "The coefficient at degree one is ten, as in the source data, since the denominator factors have constant coefficient one.",
+      "quantifiers": "The formal power-series equality fixes every coefficient. Its source sum begins at height one.",
+      "scope_and_credit": "The generating function is the first identity under Colin Barker’s 10 October 2018 conjecture heading in OEIS A233252.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At source height one the exponent of two is one and the formula gives ten. The closed form starts at this height.",
+      "clause": "closed-form",
+      "conclusion": "The frozen right side is Barker’s numerator at height n plus one, and the left side is nine times the same integer count.",
+      "definitions": "With source height equal to n plus one, the exponent four times the height minus three becomes 4 times n plus one.",
+      "dependencies": "The clause uses only integer arithmetic, natural number exponents, the index shift and the literal count.",
+      "hypotheses": "The source height is positive, so its exponent is nonnegative. Clearing the positive denominator nine preserves the equality.",
+      "nonvacuity": "The first two source values ten and 1184 agree with the closed form at heights one and two.",
+      "quantifiers": "Lean quantifies over every natural n. The source height n plus one runs through all positive integers.",
+      "scope_and_credit": "The closed form is the second identity under Colin Barker’s 10 October 2018 conjecture heading in OEIS A233252.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "02a1932dd186dfb892422543d9b0d9b20f2791897bc0980c39ee6f710c0d1094",
+  "repository": "lean4human/L4H-20261210-132329-EBF7-hardin-a233252-four-column-antidiagonal-array-formulas",
+  "reviewer_operation": "site-review-xw-a_bnLYLTkn2_sV28cIglveT9RVobcdFHJA-CK4g8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "This audit covers the full frozen question using OEIS A233252 NAME, OFFSET and FORMULA, and checks the exact README and Target substrings. The ten clauses cover the counting domain, top-left value, both bond directions, both precedence rules, the zero coefficient, and all three identities with their index bounds. The array definition and formula attribution follow the source and the fixed archive. The archive records the direct bijection and the wider table question as independent follow-ups.",
+  "source_digest": "c767549b541d18127d1c411415fa71a0352939caa90cba79e904cd5337a940d2",
+  "target_id": "proposition"
+}

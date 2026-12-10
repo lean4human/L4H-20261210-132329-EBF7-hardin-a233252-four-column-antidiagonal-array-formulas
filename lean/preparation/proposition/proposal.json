@@ -1,0 +1,130 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For $n\\ge 1$, let $a(n)$ count the $n\\times 4$ arrays with entries in $\\{0,1,2,3,4,5\\}$.",
+      "id": "array-count",
+      "lean_fragment": "noncomputable def HardinA233252.count (n : ℕ) : ℕ := by\n  classical\n  exact (Finset.univ.filter (fun A : Fin n × Fin 4 → Fin 6 =>\n    HardinA233252.legal A)).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Use zero-based row and column indices, and require the top-left entry to be $0$.",
+      "id": "top-left",
+      "lean_fragment": "  (∃ i : Fin n, i.val = 0 ∧ A (i, 0) = 0) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every horizontal pair $(i,j),(i,j+1)$ and antidiagonal pair $(i,j+1),(i+1,j)$ within the array, the two entries must differ and must not sum to $5$.",
+      "id": "horizontal-bonds",
+      "lean_fragment": "  (∀ (i : Fin n) (j : Fin 3),\n    A (i, j.castSucc) ≠ A (i, j.succ) ∧\n      (A (i, j.castSucc)).val + (A (i, j.succ)).val ≠ 5) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every horizontal pair $(i,j),(i,j+1)$ and antidiagonal pair $(i,j+1),(i+1,j)$ within the array, the two entries must differ and must not sum to $5$.",
+      "id": "antidiagonal-bonds",
+      "lean_fragment": "  (∀ (i : Fin n) (h : i.val + 1 < n) (j : Fin 3),\n    A (i, j.succ) ≠ A (⟨i.val + 1, h⟩, j.castSucc) ∧\n      (A (i, j.succ)).val + (A (⟨i.val + 1, h⟩, j.castSucc)).val ≠ 5) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Read rows from top to bottom, and each row from left to right. Each occurrence of $2$, $3$, or $4$ must have an earlier $1$",
+      "id": "earlier-one",
+      "lean_fragment": "  (∀ (i : Fin n) (j : Fin 4),\n    ((A (i, j) = 2 ∨ A (i, j) = 3 ∨ A (i, j) = 4) →\n      HardinA233252.earlier A i j 1) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "each occurrence of $3$ must also have an earlier $2$. Labels may be absent.",
+      "id": "earlier-two",
+      "lean_fragment": "    (A (i, j) = 3 → HardinA233252.earlier A i j 2))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Set $a(0)=0$ for the formal series.",
+      "id": "height-zero",
+      "lean_fragment": "/-- Count the legal arrays. A zero-height array has no top-left cell. -/\nnoncomputable def HardinA233252.count (n : ℕ) : ℕ := by\n  classical\n  exact (Finset.univ.filter (fun A : Fin n × Fin 4 → Fin 6 =>\n    HardinA233252.legal A)).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does the count $a(n)$ satisfy Hardin’s empirical recurrence\n$$\na(n)=160a(n-1)-2304a(n-2)\\qquad(n\\ge 3)\n$$",
+      "id": "recurrence",
+      "lean_fragment": "  (∀ n : ℕ, 1 ≤ n →\n    (HardinA233252.count (n + 2) : ℤ) =\n      160 * HardinA233252.count (n + 1) - 2304 * HardinA233252.count n) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "and both of Barker’s conjectured formulas?\n$$\n\\sum_{n\\ge 1}a(n)x^n=\\frac{2x(5-208x)}{(1-16x)(1-144x)},\\qquad\na(n)=\\frac{2^{4n-3}(4\\cdot9^n+9)}{9}\\quad(n\\ge 1).\n$$\nThe generating function is interpreted as a formal power series.",
+      "id": "generating-function",
+      "lean_fragment": "  ((1 - 16 * X) * (1 - 144 * X) *\n    (PowerSeries.mk fun n => (HardinA233252.count n : ℤ)) =\n      2 * X * (5 - 208 * X)) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "and both of Barker’s conjectured formulas?\n$$\n\\sum_{n\\ge 1}a(n)x^n=\\frac{2x(5-208x)}{(1-16x)(1-144x)},\\qquad\na(n)=\\frac{2^{4n-3}(4\\cdot9^n+9)}{9}\\quad(n\\ge 1).\n$$",
+      "id": "closed-form",
+      "lean_fragment": "  (∀ n : ℕ, 9 * (HardinA233252.count (n + 1) : ℤ) =\n    2 ^ (4 * n + 1) * (4 * 9 ^ (n + 1) + 9))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-086b693e24281635b370f650972736419b1bbedb",
+  "reading": {
+    "en": {
+      "contribution": "The target asks whether the literal count satisfies the empirical recurrence and both conjectured formulas across their full index ranges.",
+      "credit": "R. H. Hardin recorded A233252 and the empirical recurrence. Colin Barker contributed the generating function and closed form on 10 October 2018. TrureTuring provides the fixed Lean proof of all three.",
+      "motivation": "Counting normalized four-column arrays with horizontal and antidiagonal exclusions leads to the sequence recorded in OEIS A233252.",
+      "statement": "Does the count $a(n)$ satisfy Hardin’s empirical recurrence\n$$\na(n)=160a(n-1)-2304a(n-2)\\qquad(n\\ge 3)\n$$\nand both of Barker’s conjectured formulas?\n$$\n\\sum_{n\\ge 1}a(n)x^n=\\frac{2x(5-208x)}{(1-16x)(1-144x)},\\qquad\na(n)=\\frac{2^{4n-3}(4\\cdot9^n+9)}{9}\\quad(n\\ge 1).\n$$\nThe generating function is interpreted as a formal power series.",
+      "title": "Hardin’s recurrence and Barker’s formulas for OEIS A233252"
+    },
+    "zh": {
+      "contribution": "命题询问依照原定义得到的计数，在各自的完整下标范围内是否满足经验递推、形式生成函数与闭式这三个等式。",
+      "credit": "R. H. Hardin 录入 A233252 并给出经验递推。Colin Barker 于 2018 年 10 月 10 日提出生成函数与闭式。TrureTuring 的固定 Lean 声明证明了三个等式。",
+      "motivation": "统计具有水平和反对角相邻限制并按行优先顺序规范标号的四列阵列，得到 OEIS A233252 的计数序列。",
+      "statement": "计数 $a(n)$ 是否满足 Hardin 给出的经验递推\n$$\na(n)=160a(n-1)-2304a(n-2)\\qquad(n\\ge 3)\n$$\n以及 Barker 猜想的以下两个公式？\n$$\n\\sum_{n\\ge 1}a(n)x^n=\\frac{2x(5-208x)}{(1-16x)(1-144x)},\\qquad\na(n)=\\frac{2^{4n-3}(4\\cdot9^n+9)}{9}\\quad(n\\ge 1).\n$$\n生成函数按形式幂级数理解。",
+      "title": "OEIS A233252 的 Hardin 递推与 Barker 公式"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-132329-EBF7-hardin-a233252-four-column-antidiagonal-array-formulas",
+  "review_scope": {
+    "boundary_cases": "The recurrence starts at height three and the closed form at height one. At height zero the top-left witness is impossible and the series constant is zero.",
+    "correspondence": {
+      "conclusion": "The frozen proposition conjoins the integer recurrence, the formal power-series identity and the denominator-cleared closed form.",
+      "correspondence": "Shifting the height by two gives the recurrence index. Shifting by one gives the closed-form index. Clearing the two unit factors gives the formal-series equality.",
+      "definitions": "Finite arrays over six labels, the top-left value, in-bounds bonds and strict row-major precedence yield the literal filtered count.",
+      "hypotheses": "The arrays have width four. Their labels and row and column indices lie in the stated finite ranges and each array obeys the normalization.",
+      "reviewer": "site-review-xw-a_bnLYLTkn2_sV28cIglveT9RVobcdFHJA-CK4g8",
+      "scope": "The target has the three A233252 formulas. The A233257 identities and the archive’s direct bijection and further dimension coincidences have separate source coordinates.",
+      "source_statement": "OEIS A233252 NAME and OFFSET specify the counting sequence. Its FORMULA block records the recurrence and the two conjectured identities."
+    },
+    "dependencies": "The frozen target uses Mathlib for finite sets, bounded indices and formal power series. The proposed solution cites the separately pinned TrureTuring theorem.",
+    "domains": "Heights and indices are natural numbers, array entries are elements of Fin 6, and the formulas use integers and formal power series over the integers.",
+    "nonvacuity": "For each positive height, the array with every row equal to 0, 1, 0, 1 meets all four classes of legality constraints. OEIS lists ten arrays at height one.",
+    "preparer": "site-publication-086b693e24281635b370f650972736419b1bbedb",
+    "reviewer": "site-review-xw-a_bnLYLTkn2_sV28cIglveT9RVobcdFHJA-CK4g8",
+    "source_sha256": "c767549b541d18127d1c411415fa71a0352939caa90cba79e904cd5337a940d2",
+    "target_digest": "136a3912721c425d6831c84ad184893e8803454393f7dc2a5271911256ead4ac"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "R. H. Hardin",
+      "Colin Barker"
+    ],
+    "locator": "OEIS A233252, FORMULA, the “Empirical” line and both formulas in the block headed “Conjectures from Colin Barker, Oct 10 2018.” Array rules in NAME and starting index 1 in OFFSET.",
+    "path": "README.md",
+    "prior_credit": "Hardin’s A233252 records the empirical recurrence, and Barker contributed the generating function and closed form on 10 October 2018. The fixed TrureTuring declaration proves all three for the literal four-column array count over their full index ranges.",
+    "revision": "086b693e24281635b370f650972736419b1bbedb",
+    "sha256": "c767549b541d18127d1c411415fa71a0352939caa90cba79e904cd5337a940d2"
+  },
+  "source_digest": "c767549b541d18127d1c411415fa71a0352939caa90cba79e904cd5337a940d2",
+  "sources": {
+    "README.md": {
+      "sha256": "c767549b541d18127d1c411415fa71a0352939caa90cba79e904cd5337a940d2"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen PowerSeries\n\n/-- An occurrence of the given label strictly earlier in row-major order. -/\ndef HardinA233252.earlier {n : ℕ} (A : Fin n × Fin 4 → Fin 6)\n    (i : Fin n) (j : Fin 4) (d : Fin 6) : Prop :=\n  ∃ r k, (r < i ∨ r = i ∧ k < j) ∧ A (r, k) = d\n\n/-- The top-left value, horizontal and antidiagonal bonds, and label order. -/\ndef HardinA233252.legal {n : ℕ} (A : Fin n × Fin 4 → Fin 6) : Prop :=\n  (∃ i : Fin n, i.val = 0 ∧ A (i, 0) = 0) ∧\n  (∀ (i : Fin n) (j : Fin 3),\n    A (i, j.castSucc) ≠ A (i, j.succ) ∧\n      (A (i, j.castSucc)).val + (A (i, j.succ)).val ≠ 5) ∧\n  (∀ (i : Fin n) (h : i.val + 1 < n) (j : Fin 3),\n    A (i, j.succ) ≠ A (⟨i.val + 1, h⟩, j.castSucc) ∧\n      (A (i, j.succ)).val + (A (⟨i.val + 1, h⟩, j.castSucc)).val ≠ 5) ∧\n  (∀ (i : Fin n) (j : Fin 4),\n    ((A (i, j) = 2 ∨ A (i, j) = 3 ∨ A (i, j) = 4) →\n      HardinA233252.earlier A i j 1) ∧\n    (A (i, j) = 3 → HardinA233252.earlier A i j 2))\n\n/-- Count the legal arrays. A zero-height array has no top-left cell. -/\nnoncomputable def HardinA233252.count (n : ℕ) : ℕ := by\n  classical\n  exact (Finset.univ.filter (fun A : Fin n × Fin 4 → Fin 6 =>\n    HardinA233252.legal A)).card\n\n/-- The recurrence, formal generating function, and closed form of A233252. -/\ndef wishpool_target_prop : Prop :=\n  (∀ n : ℕ, 1 ≤ n →\n    (HardinA233252.count (n + 2) : ℤ) =\n      160 * HardinA233252.count (n + 1) - 2304 * HardinA233252.count n) ∧\n  ((1 - 16 * X) * (1 - 144 * X) *\n    (PowerSeries.mk fun n => (HardinA233252.count n : ℤ)) =\n      2 * X * (5 - 208 * X)) ∧\n  (∀ n : ℕ, 9 * (HardinA233252.count (n + 1) : ℤ) =\n    2 ^ (4 * n + 1) * (4 * 9 ^ (n + 1) + 9))\n",
+    "state": "preparing",
+    "target_digest": "136a3912721c425d6831c84ad184893e8803454393f7dc2a5271911256ead4ac"
+  },
+  "target_id": "proposition"
+}
