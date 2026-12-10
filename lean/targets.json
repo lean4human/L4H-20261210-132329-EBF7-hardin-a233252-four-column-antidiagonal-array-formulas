@@ -24,6 +24,30 @@
           "value": "这三个公式确定四列阵列的全部计数，并说明递推的两个特征根 $16$ 和 $144$ 如何体现在生成函数与闭式中。"
         }
       },
+      "review": {
+        "boundary_cases": "The recurrence starts at height three and the closed form at height one. At height zero the top-left witness is impossible and the series constant is zero.",
+        "correspondence": {
+          "conclusion": "The frozen proposition conjoins the integer recurrence, the formal power-series identity and the denominator-cleared closed form.",
+          "correspondence": "Shifting the height by two gives the recurrence index. Shifting by one gives the closed-form index. Clearing the two unit factors gives the formal-series equality.",
+          "definitions": "Finite arrays over six labels, the top-left value, in-bounds bonds and strict row-major precedence yield the literal filtered count.",
+          "hypotheses": "The arrays have width four. Their labels and row and column indices lie in the stated finite ranges and each array obeys the normalization.",
+          "reviewer": "site-review-xw-a_bnLYLTkn2_sV28cIglveT9RVobcdFHJA-CK4g8",
+          "scope": "The target has the three A233252 formulas. The A233257 identities and the archive’s direct bijection and further dimension coincidences have separate source coordinates.",
+          "source_statement": "OEIS A233252 NAME and OFFSET specify the counting sequence. Its FORMULA block records the recurrence and the two conjectured identities."
+        },
+        "dependencies": "The frozen target uses Mathlib for finite sets, bounded indices and formal power series. The proposed solution cites the separately pinned TrureTuring theorem.",
+        "domains": "Heights and indices are natural numbers, array entries are elements of Fin 6, and the formulas use integers and formal power series over the integers.",
+        "evidence": {
+          "audit_sha256": "40776a8776278669256c8744f3652e259be0ba5982f586b12b84a3c4d5282e7f",
+          "owner_pull_request": 1,
+          "proposal_sha256": "02a1932dd186dfb892422543d9b0d9b20f2791897bc0980c39ee6f710c0d1094"
+        },
+        "nonvacuity": "For each positive height, the array with every row equal to 0, 1, 0, 1 meets all four classes of legality constraints. OEIS lists ten arrays at height one.",
+        "preparer": "site-publication-086b693e24281635b370f650972736419b1bbedb",
+        "reviewer": "site-review-xw-a_bnLYLTkn2_sV28cIglveT9RVobcdFHJA-CK4g8",
+        "source_sha256": "c767549b541d18127d1c411415fa71a0352939caa90cba79e904cd5337a940d2",
+        "target_digest": "136a3912721c425d6831c84ad184893e8803454393f7dc2a5271911256ead4ac"
+      },
       "source": {
         "authors": [
           "R. H. Hardin",
@@ -35,7 +59,7 @@
         "revision": "086b693e24281635b370f650972736419b1bbedb",
         "sha256": "c767549b541d18127d1c411415fa71a0352939caa90cba79e904cd5337a940d2"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "136a3912721c425d6831c84ad184893e8803454393f7dc2a5271911256ead4ac"
     }
   }
