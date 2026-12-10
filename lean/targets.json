@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-132329-EBF7-hardin-a233252-four-column-antidiagonal-array-formulas",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Does the count $a(n)$ satisfy Hardin’s empirical recurrence\n$$\na(n)=160a(n-1)-2304a(n-2)\\qquad(n\\ge 3)\n$$\nand both of Barker’s conjectured formulas?\n$$\n\\sum_{n\\ge 1}a(n)x^n=\\frac{2x(5-208x)}{(1-16x)(1-144x)},\\qquad\na(n)=\\frac{2^{4n-3}(4\\cdot9^n+9)}{9}\\quad(n\\ge 1).\n$$\nThe generating function is interpreted as a formal power series.",
+          "title": "Hardin’s recurrence and Barker’s formulas for OEIS A233252",
+          "value": "The formulas determine all four-column counts and show how the two recurrence roots $16$ and $144$ appear in the generating function and the closed form."
+        },
+        "zh": {
+          "statement": "计数 $a(n)$ 是否满足 Hardin 给出的经验递推\n$$\na(n)=160a(n-1)-2304a(n-2)\\qquad(n\\ge 3)\n$$\n以及 Barker 猜想的以下两个公式？\n$$\n\\sum_{n\\ge 1}a(n)x^n=\\frac{2x(5-208x)}{(1-16x)(1-144x)},\\qquad\na(n)=\\frac{2^{4n-3}(4\\cdot9^n+9)}{9}\\quad(n\\ge 1).\n$$\n生成函数按形式幂级数理解。",
+          "title": "OEIS A233252 的 Hardin 递推与 Barker 公式",
+          "value": "这三个公式确定四列阵列的全部计数，并说明递推的两个特征根 $16$ 和 $144$ 如何体现在生成函数与闭式中。"
+        }
+      },
+      "source": {
+        "authors": [
+          "R. H. Hardin",
+          "Colin Barker"
+        ],
+        "locator": "OEIS A233252, FORMULA, the “Empirical” line and both formulas in the block headed “Conjectures from Colin Barker, Oct 10 2018.” Array rules in NAME and starting index 1 in OFFSET.",
+        "path": "README.md",
+        "prior_credit": "Hardin’s A233252 records the empirical recurrence, and Barker contributed the generating function and closed form on 10 October 2018. The fixed TrureTuring declaration proves all three for the literal four-column array count over their full index ranges.",
+        "revision": "086b693e24281635b370f650972736419b1bbedb",
+        "sha256": "c767549b541d18127d1c411415fa71a0352939caa90cba79e904cd5337a940d2"
+      },
+      "state": "preparing",
+      "target_digest": "136a3912721c425d6831c84ad184893e8803454393f7dc2a5271911256ead4ac"
+    }
+  }
 }
