@@ -12,10 +12,23 @@ private theorem hardinA233252_count_eq (n : ℕ) :
   apply Finset.ext
   intro A
   simp only [Finset.mem_filter, Finset.mem_univ, true_and]
+  unfold HardinA233251TriangleStrip.widthLegal HardinA233252.legal
   have unseen : (false : Bool) ≠ true := by decide
-  simp only [HardinA233251TriangleStrip.widthLegal,
-    HardinA233251TriangleStrip.widthNormal, HardinA233125SquareStrip.rowLegal,
-    HardinA233252.legal, HardinA233252.earlier, unseen, false_or] <;> rfl
+  constructor
+  · rintro ⟨htop, hrows, hbonds, hnormal⟩
+    refine ⟨htop, hrows, hbonds, ?_⟩
+    unfold HardinA233251TriangleStrip.widthNormal at hnormal
+    intro i j
+    obtain ⟨hOne, hTwo⟩ := hnormal i j
+    exact ⟨fun hlabel => (hOne hlabel).resolve_left unseen,
+      fun hlabel => (hTwo hlabel).resolve_left unseen⟩
+  · rintro ⟨htop, hrows, hbonds, hnormal⟩
+    refine ⟨htop, hrows, hbonds, ?_⟩
+    unfold HardinA233251TriangleStrip.widthNormal
+    intro i j
+    obtain ⟨hOne, hTwo⟩ := hnormal i j
+    exact ⟨fun hlabel => Or.inr (hOne hlabel),
+      fun hlabel => Or.inr (hTwo hlabel)⟩
 
 theorem wishpool_solution : wishpool_target_prop := by
   simpa only [wishpool_target_prop, ← hardinA233252_count_eq] using
